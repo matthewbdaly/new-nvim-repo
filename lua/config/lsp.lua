@@ -1,0 +1,34 @@
+local capabilities = require('blink.cmp').get_lsp_capabilities()
+
+vim.lsp.config('lua_ls', {
+  cmd = { 'lua-language-server' },
+  capabilities = capabilities,
+  root_markers = { '.luarc.json', '.luarc.jsonc', 'selene.toml', 'stylua.toml' },
+})
+
+vim.lsp.config('typescript-language-server', {
+  cmd = { 'typescript-language-server', '--stdio' },
+  capabilities = capabilities,
+  root_markers = { 'tsconfig.json', 'package.json', '.git' },
+})
+
+vim.lsp.config('pyright', {
+  cmd = { 'pyright-langserver', '--stdio' },
+  capabilities = capabilities,
+  root_markers = { 'pyproject.toml', 'setup.py', '.git' },
+})
+
+vim.lsp.config('phpactor', {
+  cmd = { 'phpactor', 'language-server' },
+  capabilities = capabilities,
+  root_markers = { 'composer.json', '.git' },
+})
+
+vim.lsp.config('marksman', {
+  cmd = { 'marksman', 'server' },
+  capabilities = capabilities,
+  root_markers = { '.git' },
+})
+
+-- Enable all configured language servers
+vim.lsp.enable({ 'lua_ls', 'typescript-language-server', 'pyright', 'phpactor', 'marksman' })
