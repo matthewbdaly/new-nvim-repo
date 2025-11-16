@@ -36,11 +36,14 @@ return {
 
       -- (Default) Only show the documentation popup when manually triggered
       completion = { 
-        documentation = { auto_show = true },
+        documentation = { auto_show = true, auto_show_delay_ms = 500 },
         ghost_text = { enabled = true },
-        menu = { auto_show = true },
+        menu = { 
+          auto_show = true,
+        },
         trigger = {
           show_on_keyword = true,
+          show_on_trigger_character = true,
         },
       },
 
