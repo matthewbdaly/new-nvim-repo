@@ -35,5 +35,12 @@ vim.lsp.config('marksman', {
   root_markers = { '.git' },
 })
 
+vim.lsp.config('astro', {
+  cmd = { 'astro-language-server', '--stdio' },
+  capabilities = capabilities,
+  filetypes = { 'astro' },
+  root_markers = { 'astro.config.mjs', 'astro.config.js', 'astro.config.ts' }, -- updated
+})
+
 -- Enable all configured language servers
-vim.lsp.enable({ 'lua_ls', 'typescript-language-server', 'pyright', 'phpactor', 'marksman' })
+vim.lsp.enable({ 'lua_ls', 'typescript-language-server', 'pyright', 'phpactor', 'marksman', 'astro' })
