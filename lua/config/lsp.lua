@@ -42,5 +42,12 @@ vim.lsp.config('astro', {
   root_markers = { 'astro.config.mjs', 'astro.config.js', 'astro.config.ts' }, -- updated
 })
 
+vim.lsp.config('blade', {
+  cmd = { 'blade-formatter', '--write' },
+  capabilities = capabilities,
+  filetypes = { 'blade' },
+  root_markers = { 'composer.json', '.git' },
+})
+
 -- Enable all configured language servers
-vim.lsp.enable({ 'lua_ls', 'typescript-language-server', 'pyright', 'phpactor', 'marksman', 'astro' })
+vim.lsp.enable({ 'lua_ls', 'typescript-language-server', 'pyright', 'phpactor', 'marksman', 'astro', 'blade' })
